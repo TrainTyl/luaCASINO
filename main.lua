@@ -1,14 +1,27 @@
-local slot1 = 1
-local slot2 = 2
-local slot3 = 3
+local Deck = {}
 
-local function spin(slot)
-    slot = math.random(9)
-    return slot
+local function fillSuite(card, suite)
+    for i = 1, 13 do
+        table.insert(card, i .. " of " .. suite)
+    end
 end
 
-slot1 = spin(slot1)
-slot2 = spin(slot2)
-slot3 = spin(slot3)
+local function fillDeck(card)
+    for c = 1, 4 do
+        if c== 1 then
+            fillSuite(card, "Clubs")
+        elseif c == 2 then
+            fillSuite(card, "Hearts")
+        elseif c == 3 then
+            fillSuite(card, "Spades")
+        elseif c == 4 then
+            fillSuite(card, "Diamonds")
+        end
+    end
+end
 
-print(slot1 .. slot2 .. slot3)
+fillDeck(Deck)
+
+for b = 1, 52 do
+    print(Deck[b])
+end
