@@ -22,6 +22,74 @@ end
 
 fillDeck(Deck)
 
-for b = 1, 52 do
-    print(Deck[b])
+local playerDeck = {}
+local dealerDeck = {}
+
+local function distributeCards(deckType)
+    for i = 1, 2 do
+        local curcard = math.random(1, #Deck)
+        table.insert(deckType, Deck[curcard])
+        table.remove(Deck, curcard)
+    end
+    
+end
+
+distributeCards(playerDeck)
+distributeCards(dealerDeck)
+
+local function takeCard(deckType)
+    local curcard = math.random(1, #Deck)
+    table.insert(deckType, Deck[curcard])
+    table.remove(Deck, curcard)
+end
+
+local function discardCard(deckType, card)
+    for i = 1, #deckType do
+        if deckType[i] == card then
+            table.remove(deckType, i)
+            table.insert(Deck, card)
+            break
+        end
+    end
+end
+
+local flop = {}
+
+local function dealFlop()
+    for i = 1, 5 do
+        local curcard = math.random(1, #Deck)
+        table.insert(flop, Deck[curcard])
+        table.remove(Deck, curcard)
+    end
+end
+
+dealFlop()
+
+for i = 1, #playerDeck do
+    print(playerDeck[i])
+end
+
+print("-----------")
+
+for i = 1, #flop do
+    print(flop[i])
+end
+
+local function determineWinner(deckType1, deckType2, flopC)
+    local function pair(deckType, flopC)
+        local pairs = 0
+        for i = 1, #deckType do
+            for k = 1, #flopC do
+                if deckType[i] == flopC[k] then
+                    pairs = pairs + 1
+                end
+            end
+        end 
+        return pairs
+    end
+
+    local function threeOfAKind(deckType, flopC)
+        local streak = 0
+        for i = 1, #deckType do 
+            for k = 1,
 end
