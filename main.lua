@@ -78,6 +78,9 @@ end
 local function determineWinner(deckType1, deckType2, flopC)
     local function pair(deckType, flopC)
         local pairs = 0
+        if deckType[1] == deckType[2]
+            pairs += 1 
+        end
         for i = 1, #deckType do
             for k = 1, #flopC do
                 if deckType[i] == flopC[k] then
@@ -90,6 +93,15 @@ local function determineWinner(deckType1, deckType2, flopC)
 
     local function threeOfAKind(deckType, flopC)
         local streak = 0
+        local used = {}
         for i = 1, #deckType do 
-            for k = 1,
+            for k = 1, #flopC do
+                if deckType[i] == flopC[k] and flopC[k+1] or flopC[k+2] or flopC[k+3] or flopC[k+4] then
+                    streak += 1
+                end
+            end
+        end
+        return streak
+    end
+
 end
